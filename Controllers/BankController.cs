@@ -1,83 +1,31 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Bank_Api.Models;
+using Bank_Api.DTOs;
+using Bank_Api.Services;
 
-namespace Bank_Api.Controllers
+[ApiController]
+[Route("api/banks")]
+public class BankController : ControllerBase
 {
-    public class BankController : Controller
+    private readonly BankStore store;
+
+    public BankController(BankStore store)
     {
-        // GET: BankController
-        public ActionResult Index()
-        {
-            return View();
-        }
+        this.store = store;
+    }
 
-        // GET: BankController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
+    [HttpPost("create")]
+    public IActionResult CreateBank(CreateBankDto dto)
+    {
+        Bank bank = new Bank(dto.BankName, dto.BankCountry, dto.BankAddress, dto.RTGSother, dto.IMPSother);
+        store.AllBanks.Add(bank.BankId, bank);
 
-        // GET: BankController/Create
-        public ActionResult Create()
-        {
-            return View();
-        }
+        return Ok(bank);
+    }
 
-        // POST: BankController/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: BankController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
-
-        // POST: BankController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: BankController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: BankController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+    [HttpGet]
+    public IActionResult GetAll()
+    {
+        return Ok(store.AllBanks.Values);
     }
 }
