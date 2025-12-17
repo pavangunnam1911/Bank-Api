@@ -1,7 +1,10 @@
-﻿namespace Bank_Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Bank_Api.Models
 {
     public class Transaction
     {
+        [Key]
         public string TransactionId { get; init; }
         public string Sender { get; set; }
         public string Receiver { get; set; }

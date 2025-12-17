@@ -1,9 +1,12 @@
-﻿namespace Bank_Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Bank_Api.Models
 {
     public class Bank
     {
-        public string BankName { get; set; }
+        [Key]
         public string BankId { get; init; }
+        public string BankName { get; set; }
         public string BankCountry { get; set; }
         public string BankAddress { get; set; }
         public decimal otherBankRTGS { get; set; }

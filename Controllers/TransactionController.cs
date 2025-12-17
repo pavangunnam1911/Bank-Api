@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Bank_Api.Services;
 using Bank_Api.DTOs;
+using Bank_Api.Models;
 
 [ApiController]
 [Route("api/{bankId}/transactions")]

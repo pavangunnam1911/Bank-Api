@@ -1,9 +1,12 @@
-﻿namespace Bank_Api.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Bank_Api.Models
 {
     public class Account
     {
-        public string BankName { get; set; }
+        [Key]
         public string BankID { get; set; }
+        public string BankName { get; set; }
         public string Username { get; set; }
         public string Password { get; set; }
         public string AccountId { get; init; }

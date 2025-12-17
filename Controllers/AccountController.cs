@@ -57,4 +57,40 @@ public class AccountController : ControllerBase
 
         return Ok(new { balance = bank.AccountHolders[username].Balance });
     }
+
+    [HttpPatch("update")]
+
+    public IActionResult Update(string bankId, UpdateAccountDto dto)
+    {
+        if (!store.AllBanks.TryGetValue(bankId, out var bank))
+        {
+            return NotFound("Bank not found");
+        }
+
+        var service = new BankService(bank, store.AllBanks);
+
+        var result = service.UpdateAccount(dto.OldUsername, dto.NewUsername, dto.NewPassword);
+
+        return result.Item1 ? Ok(result.Item2) : BadRequest(result.Item2);
+    }
+
+    [HttpDelete("Delete")]
+
+    public IActionResult Delete(string bankId,DeleteAccountDTO dto)
+    {
+        if (!store.AllBanks.TryGetValue(bankId, out var bank))
+        {
+            return NotFound("Bank not found");
+        }
+
+        var service = new BankService(bank, store.AllBanks);
+
+        var result = service.DeleteAccount(dto.username);
+
+        return result.Item1 ? Ok(result.Item2) : BadRequest(result.Item2);
+
+    }
+
+
+    
 }

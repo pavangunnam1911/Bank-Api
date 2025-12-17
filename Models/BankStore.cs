@@ -1,6 +1,4 @@
-﻿using Bank_Api.Models;
-
-namespace Bank_Api.Services
+﻿namespace Bank_Api.Models
 {
     public class BankStore
     {

@@ -26,7 +26,9 @@ namespace Bank_Api.Services
         public (bool, string) CreateStaff(string username, string password)
         {
             if (bank.Staff.ContainsKey(username))
+            {
                 return (false, "Staff already exists");
+            }
 
             bank.Staff.Add(username, password);
             return (true, "Staff created successfully");
@@ -64,10 +66,14 @@ namespace Bank_Api.Services
             newUsername = newUsername.ToLower();
 
             if (!bank.AccountHolders.ContainsKey(oldUsername))
+            {
                 return (false, "User not found");
+            }
 
             if (bank.AccountHolders.ContainsKey(newUsername))
+            {
                 return (false, "Username already exists");
+            }
 
             Account acc = bank.AccountHolders[oldUsername];
             bank.AccountHolders.Remove(oldUsername);
@@ -85,7 +91,9 @@ namespace Bank_Api.Services
             username = username.ToLower();
 
             if (!bank.AccountHolders.ContainsKey(username))
+            {
                 return (false, "User not found");
+            }
 
             bank.AccountHolders.Remove(username);
             return (true, "Account deleted");
@@ -96,10 +104,14 @@ namespace Bank_Api.Services
             currency = currency.ToUpper();
 
             if (!bank.AccountHolders.TryGetValue(username, out var acc))
+            {
                 return (false, "User not found");
+            }
 
             if (!bank.CurrencyRates.TryGetValue(currency, out var rate))
+            {
                 return (false, "Currency not supported");
+            }
 
             decimal inr = amount * rate;
             acc.Balance += inr;
