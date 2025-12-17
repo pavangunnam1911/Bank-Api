@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Bank_Api.Services;
-using Bank_Api.DTOs;
+﻿using Bank_Api.DTOs;
 using Bank_Api.Models;
+using Bank_Api.Services;
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/{bankId}/transactions")]
@@ -22,6 +22,11 @@ public class TransactionController : ControllerBase
             return NotFound("Bank not found");
         }
 
+        if (dto.Amount <= 0)
+        {
+            return BadRequest("Deposit amount must be greater than 0.");
+        }
+
         BankService service = new(bank, store.AllBanks);
         var result = service.Deposit(dto.Username, dto.Currency, dto.Amount);
 
@@ -34,6 +39,11 @@ public class TransactionController : ControllerBase
         if (!store.AllBanks.TryGetValue(bankId, out var bank))
         {
             return NotFound("Bank not found");
+        }
+
+        if (dto.Amount <= 0)
+        {
+            return BadRequest("Withdrawal amount must be greater than 0.");
         }
 
         BankService service = new(bank, store.AllBanks);
@@ -49,8 +59,13 @@ public class TransactionController : ControllerBase
         {
             return NotFound("Bank not found");
         }
-        var service = new BankService(bank, store.AllBanks);
 
+        if (dto.Amount <= 0)
+        {
+            return BadRequest("Transfer amount must be greater than 0.");
+        }
+
+        var service = new BankService(bank, store.AllBanks);
         var result = service.Transfer(dto.Sender, dto.Receiver, dto.Amount, dto.TransferType);
 
         return result.Item1 ? Ok(result.Item2) : BadRequest(result.Item2);
@@ -63,6 +78,7 @@ public class TransactionController : ControllerBase
         {
             return NotFound("Bank not found");
         }
+
         var service = new BankService(bank, store.AllBanks);
 
         return Ok(service.GetUserTransactions(username));

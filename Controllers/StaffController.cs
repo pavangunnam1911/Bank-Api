@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Bank_Api.DTOs;
 using Bank_Api.Models;
 using Bank_Api.Services;
-using Bank_Api.DTOs;
+using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/{bankId}/staff")]
@@ -20,6 +20,16 @@ public class StaffController : ControllerBase
         if (!store.AllBanks.TryGetValue(bankId, out var bank))
         {
             return NotFound("Bank not found");
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.Username) || dto.Username.Length < 4)
+        {
+            return BadRequest("Username must be at least 4 characters long.");
+        }
+
+        if (string.IsNullOrWhiteSpace(dto.Password) || dto.Password.Length < 8 || !dto.Password.Any(char.IsUpper) || !dto.Password.Any(char.IsLower) || !dto.Password.Any(char.IsDigit))
+        {
+            return BadRequest("Password must be at least 8 characters long, contain 1 uppercase letter, 1 lowercase letter, and 1 digit.");
         }
 
         var service = new BankService(bank, store.AllBanks);

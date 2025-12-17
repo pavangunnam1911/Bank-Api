@@ -1,16 +1,15 @@
 using Bank_Api.Models;
-using Microsoft.EntityFrameworkCore.SqlServer;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.Services.AddSingleton<BankStore>();
+builder.Services.AddSingleton<BankStore>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContextFactory<BankContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("MoviesContext")?? throw new InvalidOperationException("Connection string not found.")));
-
-
+builder.Services.AddDbContext<BankContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
@@ -26,7 +25,3 @@ app.Run();
 
 
 
-
-//var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-//builder.Services.AddDbContext<BankContext>(options =>
-//    options.UseSqlServer(connectionString));
